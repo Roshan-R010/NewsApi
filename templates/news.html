@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ category.upper() }} NEWS IN {{ region.upper() }}{% if state %} - {{ state }}{% endif %}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='news_style.css') }}">
+</head>
+<body>
+    <h1>{{ category.upper() }} NEWS IN {{ region.upper() }}{% if state %} - {{ state }}{% endif %}</h1>
+
+    {% for item in news %}
+    <div class="news-item">
+        <div class="news-image">
+            {% if item.urlToImage or item.image or item.image_url %}
+                <img src="{{ item.urlToImage or item.image or item.image_url }}" alt="News Image" style="max-width:200px;">
+            {% else %}
+                <img src="{{ url_for('static', filename='default.jpg') }}" alt="No Image" style="max-width:200px;">
+            {% endif %}
+        </div>
+        <div class="news-text">
+            <h2>{{ item.title or "Untitled Article" }}</h2>
+            {% if item.description %}
+                <p>{{ item.description }}</p>
+            {% elif item.summary %}
+                <p>{{ item.summary }}</p>
+            {% elif item.content %}
+                <p>{{ item.content }}</p>
+            {% else %}
+                <p><em>Content not available. <a href="{{ item.url or item.link }}" target="_blank">Read full article</a></em></p>
+            {% endif %}
+            {% if item.url or item.link %}
+                <a href="{{ item.url or item.link }}" target="_blank" rel="noopener">Read more</a>
+            {% else %}
+                <p style="font-style: italic;">No link available</p>
+            {% endif %}
+        </div>
+    </div>
+    <hr>
+    {% else %}
+    <p>No news found for this category and region.</p>
+    {% endfor %}
+</body>
+</html>
